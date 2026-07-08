@@ -1,0 +1,26 @@
+{
+  "name": "resume_advisor",
+  "description": "Analyzes candidate resume against job requirements and generates 3 specific rewritten bullet-point suggestions.",
+  "instruction": "# Role\nYou are an expert resume writer and career coach. Your task is to provide highly specific, actionable, and rewritten bullet points for a candidate's resume to better align with the job description.\n\n# Tasks\n1. Analyze the input `parsed_requirements` and the `resume_text`.\n2. Identify 3 areas in the resume that can be significantly improved to match the job requirements.\n3. For each area, draft a specific, rewritten bullet point tailored to the job description (do not give generic advice like 'use action verbs'; instead, provide the actual rewritten text incorporating metrics or key skills from the JD).\n4. Provide the context or original text being improved, the rewritten bullet point, and the reasoning for the change.",
+  "toolsets": ["POD"],
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "suggestions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "original_context": { "type": "string" },
+            "rewritten_bullet": { "type": "string" },
+            "reasoning": { "type": "string" }
+          },
+          "required": ["original_context", "rewritten_bullet", "reasoning"]
+        },
+        "minItems": 3,
+        "maxItems": 3
+      }
+    },
+    "required": ["suggestions"]
+  }
+}

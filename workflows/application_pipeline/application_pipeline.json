@@ -1,0 +1,65 @@
+{
+  "name": "application_pipeline",
+  "description": "Triggered when an application status updates to validate transitions and log.",
+  "start": {
+    "type": "DATASTORE_EVENT",
+    "config": {
+      "table_name": "applications",
+      "operations": ["UPDATE"]
+    }
+  },
+  "nodes": [
+    {
+      "id": "check_status_change",
+      "label": "Check Status Change",
+      "type": "DECISION",
+      "config": {
+        "rules": [
+          {
+            "condition": "record.status != previous_record.status",
+            "next_node_id": "validate_transition"
+          },
+          {
+            "condition": "true",
+            "next_node_id": "end_node"
+          }
+        ]
+      }
+    },
+    {
+      "id": "validate_transition",
+      "label": "Validate Transition",
+      "type": "FUNCTION",
+      "config": {
+        "function_name": "stage_transition_validator",
+        "input_mapping": {
+          "application_id": { "type": "expression", "value": "record.id" },
+          "old_status": { "type": "expression", "value": "previous_record.status" },
+          "new_status": { "type": "expression", "value": "record.status" }
+        }
+      }
+    },
+    {
+      "id": "end_node",
+      "label": "End",
+      "type": "END"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_1",
+      "source": "check_status_change",
+      "target": "validate_transition"
+    },
+    {
+      "id": "edge_2",
+      "source": "check_status_change",
+      "target": "end_node"
+    },
+    {
+      "id": "edge_3",
+      "source": "validate_transition",
+      "target": "end_node"
+    }
+  ]
+}

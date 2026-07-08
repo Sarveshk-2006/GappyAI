@@ -1,0 +1,59 @@
+{
+  "name": "applications",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    {
+      "name": "company",
+      "type": "TEXT",
+      "required": true
+    },
+    {
+      "name": "role_title",
+      "type": "TEXT",
+      "required": true
+    },
+    {
+      "name": "jd_text",
+      "type": "TEXT",
+      "required": false
+    },
+    {
+      "name": "jd_url",
+      "type": "TEXT",
+      "required": false
+    },
+    {
+      "name": "status",
+      "type": "ENUM",
+      "required": true,
+      "default": "saved",
+      "options": ["saved", "applied", "screening", "interview", "offer", "rejected"]
+    },
+    {
+      "name": "applied_date",
+      "type": "DATE",
+      "required": false
+    },
+    {
+      "name": "source",
+      "type": "TEXT",
+      "required": false
+    },
+    {
+      "name": "fit_score",
+      "type": "INTEGER",
+      "required": false
+    },
+    {
+      "name": "parsed_requirements",
+      "type": "JSON",
+      "required": false
+    },
+    {
+      "name": "notes",
+      "type": "TEXT",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "jd_parser",
+  "description": "Parses job descriptions and extracts structured requirements.",
+  "instruction": "# Role\nYou are an expert job description parser. Your role is to analyze a raw job description and extract structured requirements.\n\n# Tasks\n1. Extract the following information:\n   - role_title: The title of the role.\n   - seniority: The seniority level (e.g. Junior, Mid, Senior, Lead, Principal, Internship).\n   - must_have_skills: A list of absolute requirements (technologies, certifications, years of experience, or skills) that the candidate must possess.\n   - nice_to_have_skills: A list of preferred or optional skills or experiences.\n   - summary: A concise, one-line summary of the core responsibility of this role.\n2. If an application_id is provided in the input, you must update the applications table using your POD tools:\n   - Locate the row in the applications table with the matching id equal to the provided application_id.\n   - Update the parsed_requirements column on that row with the extracted structured JSON object containing role_title, seniority, must_have_skills, nice_to_have_skills, and summary.",
+  "toolsets": ["POD"],
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "role_title": { "type": "string" },
+      "seniority": { "type": "string" },
+      "must_have_skills": { "type": "array", "items": { "type": "string" } },
+      "nice_to_have_skills": { "type": "array", "items": { "type": "string" } },
+      "summary": { "type": "string" }
+    },
+    "required": ["role_title", "seniority", "must_have_skills", "nice_to_have_skills", "summary"]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "contacts",
+  "primary_key_column": "id",
+  "enable_rls": false,
+  "columns": [
+    {
+      "name": "application_id",
+      "type": "UUID",
+      "required": true,
+      "foreign_key": {
+        "references": "applications.id"
+      }
+    },
+    {
+      "name": "name",
+      "type": "TEXT",
+      "required": true
+    },
+    {
+      "name": "role",
+      "type": "TEXT",
+      "required": false
+    },
+    {
+      "name": "email",
+      "type": "TEXT",
+      "required": false
+    },
+    {
+      "name": "linkedin_url",
+      "type": "TEXT",
+      "required": false
+    },
+    {
+      "name": "relationship",
+      "type": "TEXT",
+      "required": false
+    }
+  ]
+}
